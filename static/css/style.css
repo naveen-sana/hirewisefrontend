@@ -1,0 +1,21 @@
+/* HireWise AI - blue & white theme */
+:root { --hw-blue:#1d4ed8; --hw-dark:#1e3a8a; --hw-light:#eff6ff; }
+body { background:#f5f8ff; color:#1f2937; min-height:100vh; display:flex; flex-direction:column; }
+main { flex:1; }
+.hw-nav { background:linear-gradient(90deg,var(--hw-dark),var(--hw-blue)); }
+.btn-primary { background:var(--hw-blue); border-color:var(--hw-blue); }
+.btn-primary:hover { background:var(--hw-dark); border-color:var(--hw-dark); }
+.hero { background:linear-gradient(135deg,var(--hw-dark),#3b82f6); color:#fff; padding:5rem 0; }
+.hero .lead { opacity:.9; }
+.card { border:0; border-radius:14px; box-shadow:0 2px 10px rgba(30,58,138,.08); }
+.stat-card .stat-number { font-size:2.2rem; font-weight:700; color:var(--hw-blue); }
+.stat-card .stat-icon { font-size:1.8rem; }
+.feature-icon { width:54px; height:54px; border-radius:12px; background:var(--hw-light); color:var(--hw-blue);
+                display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:.8rem; }
+.table thead { background:var(--hw-light); color:var(--hw-dark); }
+.score-bar { height:10px; min-width:90px; }
+.skill-badge { font-weight:500; margin:2px; }
+.auth-card { max-width:440px; margin:3rem auto; }
+footer { background:#fff; border-top:1px solid #e5e7eb; }
+.rank-badge { background:var(--hw-blue); color:#fff; border-radius:50%; width:32px; height:32px;
+              display:inline-flex; align-items:center; justify-content:center; font-weight:600; }

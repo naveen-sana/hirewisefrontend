@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Job Descriptions{% endblock %}
+{% block content %}
+<div class="container mt-4"><div class="row g-4">
+  <div class="col-lg-5"><div class="card p-4">
+    <h4 class="mb-3">Add Job Description</h4>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3"><label class="form-label">Job title *</label><input name="title" class="form-control" placeholder="Python Developer" required></div>
+      <div class="mb-3"><label class="form-label">Required skills * <small class="text-muted">(comma separated)</small></label>
+        <input name="required_skills" class="form-control" placeholder="python, flask, sql, git" required></div>
+      <div class="mb-3"><label class="form-label">Qualifications</label><input name="qualifications" class="form-control" placeholder="B.Tech in Computer Science"></div>
+      <div class="mb-3"><label class="form-label">Job description</label><textarea name="description" rows="5" class="form-control" placeholder="Responsibilities, tools, experience needed..."></textarea></div>
+      <button class="btn btn-primary w-100">Save Job</button>
+    </form>
+  </div></div>
+  <div class="col-lg-7"><div class="card p-4">
+    <h4 class="mb-3">Your Jobs</h4>
+    {% if jobs %}<div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>Title</th><th>Skills</th><th>Screened</th><th></th></tr></thead><tbody>
+      {% for j in jobs %}<tr><td>{{ j.title }}</td>
+        <td>{% for s in j.required_skills|as_list %}<span class="badge bg-light text-primary border skill-badge">{{ s }}</span>{% endfor %}</td>
+        <td>{{ j.n_screened }}</td>
+        <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('results', job_id=j.id) }}">Results</a>
+          <form method="post" action="{{ url_for('delete_job', job_id=j.id) }}" class="d-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-danger" data-confirm="Delete this job and its screening results?">Delete</button></form></td></tr>
+      {% endfor %}</tbody></table></div>
+    {% else %}<p class="text-muted mb-0">No jobs yet. Add your first job on the left.</p>{% endif %}
+  </div></div>
+</div></div>
+{% endblock %}

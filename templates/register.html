@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="container"><div class="card auth-card p-4">
+  <h3 class="mb-3 text-center">Create Recruiter Account</h3>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label">Full name</label><input name="name" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Password (min 8 characters)</label><input type="password" name="password" minlength="8" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Confirm password</label><input type="password" name="confirm" minlength="8" class="form-control" required></div>
+    <button class="btn btn-primary w-100">Register</button>
+  </form>
+  <p class="text-center mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Upload Resumes{% endblock %}
+{% block content %}
+<div class="container mt-4"><div class="card p-4 mx-auto" style="max-width:680px">
+  <h4 class="mb-3">Upload Resumes</h4>
+  {% if not jobs %}
+    <div class="alert alert-warning mb-0">You need a job first. <a href="{{ url_for('jobs') }}">Add a job description</a>.</div>
+  {% else %}
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label">Screen against job</label>
+      <select name="job_id" class="form-select" required>{% for j in jobs %}<option value="{{ j.id }}">{{ j.title }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label class="form-label">Resume files (PDF or DOCX, max 5 MB each)</label>
+      <input type="file" id="resumes" name="resumes" class="form-control" accept=".pdf,.docx" multiple required></div>
+    <div id="file-warning" class="alert alert-danger d-none"></div>
+    <button class="btn btn-primary w-100"><i class="bi bi-cloud-upload"></i> Upload &amp; Screen</button>
+  </form>
+  <p class="text-muted small mt-3 mb-0"><i class="bi bi-lock"></i> Files are stored under random names and only you can see them.</p>
+  {% endif %}
+</div></div>
+{% endblock %}

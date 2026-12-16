@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Recruiter Dashboard</h2>
+    <div><a href="{{ url_for('jobs') }}" class="btn btn-outline-primary me-1">+ Add Job</a>
+         <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload Resumes</a></div>
+  </div>
+  <div class="row g-3 mb-4">
+    {% for label, value, icon in [('Uploaded Resumes', stats.resumes, 'file-earmark-person'),
+        ('Job Descriptions', stats.jobs, 'briefcase'), ('Screened Candidates', stats.screened, 'check2-circle'),
+        ('Shortlisted by You', stats.shortlisted, 'star')] %}
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 h-100">
+      <div class="d-flex justify-content-between"><div><div class="text-muted">{{ label }}</div>
+        <div class="stat-number">{{ value }}</div></div>
+        <i class="bi bi-{{ icon }} stat-icon text-primary"></i></div></div></div>
+    {% endfor %}
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-7"><div class="card p-3">
+      <h5>Top Matching Candidates</h5>
+      {% if top %}
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Candidate</th><th>Job</th><th>Match</th><th></th></tr></thead><tbody>
+        {% for t in top %}<tr><td>{{ t.name }}</td><td>{{ t.title }}</td>
+          <td><span class="badge bg-{{ t.score|score_class }}">{{ t.score }}%</span></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('candidate_details', cid=t.candidate_id, job_id=t.job_id) }}">View</a></td></tr>{% endfor %}
+        </tbody></table></div>
+      {% else %}<p class="text-muted mb-0">No candidates screened yet. Add a job and upload resumes to begin.</p>{% endif %}
+    </div></div>
+    <div class="col-lg-5"><div class="card p-3">
+      <h5>Recent Jobs</h5>
+      {% for j in jobs %}<div class="d-flex justify-content-between border-bottom py-2">
+        <span>{{ j.title }}</span><a href="{{ url_for('results', job_id=j.id) }}">Results &rarr;</a></div>
+      {% else %}<p class="text-muted mb-0">No jobs yet.</p>{% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

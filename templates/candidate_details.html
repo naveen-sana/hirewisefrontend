@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ cand.name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <a href="{{ url_for('results', job_id=job.id) }}" class="text-decoration-none">&larr; Back to ranking</a>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-5"><div class="card p-4 h-100">
+      <h4>{{ cand.name }}</h4>
+      <p class="text-muted">{{ cand.filename }}</p>
+      <dl class="mb-0">
+        <dt>Email</dt><dd>{{ cand.email or 'Not found' }}</dd>
+        <dt>Phone</dt><dd>{{ cand.phone or 'Not found' }}</dd>
+        <dt>Education</dt><dd>{{ (cand.education or 'Not found')|e|replace('\n','<br>')|safe }}</dd>
+        <dt>Experience</dt><dd>{{ (cand.experience or 'Not found')|e|replace('\n','<br>')|safe }}</dd>
+        <dt>Skills found</dt><dd>{% for s in cand.skills|as_list %}<span class="badge bg-light text-primary border skill-badge">{{ s }}</span>{% else %}Not found{% endfor %}</dd>
+      </dl>
+    </div></div>
+    <div class="col-lg-7"><div class="card p-4 h-100">
+      <h5>Screening Report - {{ job.title }}</h5>
+      <div class="d-flex align-items-center gap-3 my-2">
+        <div class="display-5 fw-bold text-{{ scr.score|score_class }}">{{ scr.score }}%</div>
+        <div><span class="badge bg-{{ scr.score|score_class }}">{{ scr.score|label }}</span><br><span class="text-muted">Rank #{{ rank }}</span></div>
+      </div>
+      <div class="small text-muted mb-3">Skill match {{ scr.skill_score }}% (60% weight) &middot; Text similarity {{ scr.tfidf_score }}% (40% weight)</div>
+      <h6>Matched skills</h6>
+      <p>{% for s in scr.matched_skills|as_list %}<span class="badge bg-success skill-badge">{{ s }}</span>{% else %}<span class="text-muted">None</span>{% endfor %}</p>
+      <h6>Missing skills</h6>
+      <p>{% for s in scr.missing_skills|as_list %}<span class="badge bg-danger skill-badge">{{ s }}</span>{% else %}<span class="text-muted">None - all required skills found</span>{% endfor %}</p>
+      <h6>Summary</h6><p>{{ scr.summary }}</p>
+      <hr>
+      <h6>Your decision: <span class="badge bg-{{ 'success' if scr.status=='Shortlisted' else 'danger' if scr.status=='Rejected' else 'secondary' }}">{{ scr.status }}</span></h6>
+      <form method="post" action="{{ url_for('decision', sid=scr.id) }}" class="d-flex flex-wrap gap-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button name="status" value="Shortlisted" class="btn btn-success">Shortlist</button>
+        <button name="status" value="Pending" class="btn btn-outline-secondary">Keep pending</button>
+        <button name="status" value="Rejected" class="btn btn-outline-danger">Reject</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_candidate', cid=cand.id) }}" class="mt-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="back" value="{{ url_for('results', job_id=job.id) }}">
+        <button class="btn btn-link text-danger p-0 small" data-confirm="Permanently delete this candidate and the resume file?">Delete candidate data</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

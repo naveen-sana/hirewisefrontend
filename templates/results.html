@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Candidate Results{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div><h2 class="mb-0">Candidate Ranking</h2><span class="text-muted">{{ job.title }}</span></div>
+    <div class="d-flex gap-2 align-items-center">
+      <select id="job-switch" class="form-select">
+        {% for j in all_jobs %}<option value="{{ url_for('results', job_id=j.id) }}" {{ 'selected' if j.id == job.id }}>{{ j.title }}</option>{% endfor %}
+      </select>
+      <form method="post" action="{{ url_for('rescreen', job_id=job.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-primary text-nowrap">Re-screen all</button></form>
+    </div>
+  </div>
+  <div class="mb-3">Required skills: {% for s in job.required_skills|as_list %}<span class="badge bg-primary skill-badge">{{ s }}</span>{% endfor %}</div>
+  <div class="card p-3">
+    {% if ranked %}
+    <div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>#</th><th>Candidate</th><th>Contact</th><th style="width:22%">Match</th><th>Skills</th><th>Your decision</th><th></th></tr></thead><tbody>
+      {% for r in ranked %}<tr>
+        <td><span class="rank-badge">{{ loop.index }}</span></td>
+        <td><b>{{ r.name }}</b></td>
+        <td class="small">{{ r.email }}<br>{{ r.phone }}</td>
+        <td><div class="d-flex align-items-center gap-2"><div class="progress score-bar flex-grow-1"><div class="progress-bar bg-{{ r.score|score_class }}" style="width:{{ r.score }}%"></div></div><b>{{ r.score }}%</b></div>
+            <small class="text-muted">{{ r.score|label }}</small></td>
+        <td class="small">{{ r.matched_skills.split(', ')|select|list|length if r.matched_skills else 0 }} matched /
+            {{ r.missing_skills.split(', ')|select|list|length if r.missing_skills else 0 }} missing</td>
+        <td><span class="badge bg-{{ 'success' if r.status=='Shortlisted' else 'danger' if r.status=='Rejected' else 'secondary' }}">{{ r.status }}</span></td>
+        <td><a class="btn btn-sm btn-primary" href="{{ url_for('candidate_details', cid=r.candidate_id, job_id=job.id) }}">Report</a></td>
+      </tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="text-muted mb-0">No candidates yet. <a href="{{ url_for('upload') }}">Upload resumes</a>.</p>{% endif %}
+  </div>
+  <p class="text-muted small mt-3">Scores are suggestions to help you save time. Please review every candidate before deciding.</p>
+</div>
+{% endblock %}

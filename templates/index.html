@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Screen resumes in minutes, not hours</h1>
+    <p class="lead my-4">HireWise AI reads resumes, compares them with your job description and ranks the best matches for you.</p>
+    {% if session.get('recruiter_id') %}
+      <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">Go to Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+    {% endif %}
+  </div>
+</section>
+<div class="container my-5">
+  <div class="row g-4 text-center">
+    {% for icon, title, text in [
+      ('file-earmark-arrow-up','Upload Resumes','Upload many PDF and DOCX resumes at once.'),
+      ('search','Auto Extraction','Name, email, phone, education, skills and experience are extracted automatically.'),
+      ('bar-chart-line','AI Matching','TF-IDF and cosine similarity compare each resume with the job.'),
+      ('trophy','Smart Ranking','Best matching candidates appear first, with matched and missing skills.')] %}
+    <div class="col-md-3"><div class="card h-100 p-4">
+      <div class="feature-icon mx-auto"><i class="bi bi-{{ icon }}"></i></div>
+      <h5>{{ title }}</h5><p class="text-muted mb-0">{{ text }}</p></div></div>
+    {% endfor %}
+  </div>
+  <div class="card p-4 mt-5">
+    <h4 class="mb-3">How it works</h4>
+    <ol class="mb-0">
+      <li>Log in and add a job description with required skills.</li>
+      <li>Upload one or more resumes.</li>
+      <li>HireWise extracts details, scores every resume and ranks the candidates.</li>
+      <li>You review the results and make the final decision.</li>
+    </ol>
+  </div>
+  <div class="alert alert-info mt-4"><i class="bi bi-shield-check"></i>
+    <b>Fair &amp; private:</b> scores ignore name, gender, age and other personal details. Nobody is rejected automatically.</div>
+</div>
+{% endblock %}
